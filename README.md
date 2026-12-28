@@ -26,3 +26,7 @@ A 10,000-text balanced set (5,000 human / 5,000 DeepSeek). The AI half was
 generated with `[FW] DeepSeek 4.1 Flash - Fireworks` through the router; the
 human half reuses the two sources above, topped up with more AIGTxt abstracts.
 See `data/deepseek/README.md` for details.
+
+## Detector model
+
+The current champion detector, a DistilBERT fine-tuned on the mirror-pair, multi-pipeline, and register-diverse data in this repo, is hosted on Hugging Face: [roowus/ai-text-detector-distilbert](https://huggingface.co/roowus/ai-text-detector-distilbert). Its model card lists the measured results and the known limits.
