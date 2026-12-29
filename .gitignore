@@ -41,3 +41,9 @@ models/pools_*/
 data/pools_train/raw_scores/
 data/pools_train/train_*.csv
 data/pools_train/logs/
+# ood-family-holdout round: full-passage training CSVs + weights stay local
+data/pools/
+data/pools_train/train_b*.csv
+data/phase0/
+data/phase1/
+data/deepseek/
