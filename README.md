@@ -30,3 +30,7 @@ See `data/deepseek/README.md` for details.
 ## Detector model
 
 The current champion detector, a DistilBERT fine-tuned on the mirror-pair, multi-pipeline, and register-diverse data in this repo, is hosted on Hugging Face: [roowus/ai-text-detector-distilbert](https://huggingface.co/roowus/ai-text-detector-distilbert). Its model card lists the measured results and the known limits.
+
+## Human text pools
+
+The 187k-passage pre-2022 human library (six registers, with date proofs) is on Hugging Face: [roowus/ai-detector-human-pools](https://huggingface.co/datasets/roowus/ai-detector-human-pools). The champion's exact training file is `data/pools_train/train_b.csv` in this repo.
