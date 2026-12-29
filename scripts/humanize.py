@@ -1,16 +1,21 @@
-"""Humanize the DeepSeek AI half of the dataset with the blader/humanizer skill.
+"""Humanize the AI half of the multi-family dataset with the blader/humanizer skill.
 
-Reads the AI rows (``type`` 1) of ``data/deepseek/dataset.csv`` and rewrites each
-one so it reads like a human wrote it, using ``[FW] DeepSeek 4.1 Flash -
+Reads the AI rows (``type`` 1) of ``data/multifamily/dataset.csv`` and rewrites
+each one so it reads like a human wrote it, using ``[FW] DeepSeek 4.1 Flash -
 Fireworks`` via the router. The instruction prompt is the Humanizer skill's
 ``SKILL.md`` (https://github.com/blader/humanizer), stored at
-``data/humanized/humanizer_SKILL.md``; the AI text is the input.
+``data/multifamily-humanized/humanizer_SKILL.md``; the AI text is the input.
+
+Adapted from the DeepSeek pipeline (branch ``humanized-dataset``,
+``scripts/humanize.py``); the difference is that this reads the multi-family
+dataset and records ``model``/``domain`` alongside each rewrite so the assembled
+set can tag humanized rows per model.
 
 Async, bounded concurrency, retries with backoff, resumable JSONL output
 (append; ids that already have a valid result are skipped, so a re-run retries
 only the failures). Mirrors ``scripts/generate.py``.
 
-    python scripts/humanize.py                      # all 5,000 AI rows
+    python scripts/humanize.py                      # all AI rows
     python scripts/humanize.py --limit 20           # pilot
     python scripts/humanize.py                      # re-run to fix failures
 """
@@ -78,6 +83,8 @@ def build_jobs(dataset_csv: str, skill: str, limit: int = 0) -> list:
         jobs.append({
             "id": f"ai-{i:05d}",
             "source": str(row["source"]),
+            "model": str(row["model"]),
+            "domain": str(row["domain"]),
             "original": str(row["text"]).strip(),
             "messages": [
                 {"role": "system", "content": skill + OPERATOR},
@@ -160,8 +167,9 @@ async def one(client, job, out_fh, lock, retries, counters, reasoning_effort=Non
             u = r.usage
             rec = {
                 "id": job["id"], "source": job["source"],
+                "model": job["model"], "domain": job["domain"],
                 "original": job["original"], "humanized": text,
-                "ok": ok, "reason": why, "model": MODEL,
+                "ok": ok, "reason": why, "model_id": MODEL,
                 "attempt": attempt + 1, "ts": time.time(),
                 "usage": {"prompt": getattr(u, "prompt_tokens", 0),
                           "completion": getattr(u, "completion_tokens", 0),
@@ -225,9 +233,11 @@ async def run(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dataset", default="data/deepseek/dataset.csv")
-    ap.add_argument("--skill", default="data/humanized/humanizer_SKILL.md")
-    ap.add_argument("--out", default="data/humanized/raw_humanized.jsonl")
+    ap.add_argument("--dataset", default="data/multifamily/dataset.csv")
+    ap.add_argument("--skill",
+                    default="data/multifamily-humanized/humanizer_SKILL.md")
+    ap.add_argument("--out",
+                    default="data/multifamily-humanized/raw_humanized.jsonl")
     ap.add_argument("--concurrency", type=int, default=16)
     ap.add_argument("--retries", type=int, default=5)
     ap.add_argument("--limit", type=int, default=0, help="cap jobs (pilot)")
