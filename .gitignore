@@ -2,3 +2,12 @@
 __pycache__/
 .ipynb_checkpoints/
 .env
+
+# model/embedding caches
+research/han/cache/
+*.pt
+models/
+evaluation/results/
+data/gemini_ood/
+data/register/
+data/pools_train/
