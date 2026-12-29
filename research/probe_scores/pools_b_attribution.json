@@ -1,0 +1,184 @@
+{
+  "n_docs": 50,
+  "model": "pools_b",
+  "selection": "correct AI predictions (score>=0.5) from pooled frozen eval",
+  "method": "gradient x input on input embeddings, |attr| summed per word, top-10 words per doc",
+  "top30": [
+    {
+      "word": "(",
+      "mean_attr": 0.69121,
+      "n": 5,
+      "is_punct_format": true
+    },
+    {
+      "word": ")",
+      "mean_attr": 0.24417,
+      "n": 5,
+      "is_punct_format": true
+    },
+    {
+      "word": "the",
+      "mean_attr": 0.21498,
+      "n": 14,
+      "is_punct_format": false
+    },
+    {
+      "word": "-",
+      "mean_attr": 0.12786,
+      "n": 4,
+      "is_punct_format": true
+    },
+    {
+      "word": "is",
+      "mean_attr": 0.07294,
+      "n": 10,
+      "is_punct_format": false
+    },
+    {
+      "word": "and",
+      "mean_attr": 0.07268,
+      "n": 9,
+      "is_punct_format": false
+    },
+    {
+      "word": "'",
+      "mean_attr": 0.06997,
+      "n": 7,
+      "is_punct_format": true
+    },
+    {
+      "word": ".",
+      "mean_attr": 0.06437,
+      "n": 54,
+      "is_punct_format": true
+    },
+    {
+      "word": "make",
+      "mean_attr": 0.03675,
+      "n": 3,
+      "is_punct_format": false
+    },
+    {
+      "word": "also",
+      "mean_attr": 0.02593,
+      "n": 6,
+      "is_punct_format": false
+    },
+    {
+      "word": "of",
+      "mean_attr": 0.02531,
+      "n": 5,
+      "is_punct_format": false
+    },
+    {
+      "word": "are",
+      "mean_attr": 0.02467,
+      "n": 3,
+      "is_punct_format": false
+    },
+    {
+      "word": "how",
+      "mean_attr": 0.02452,
+      "n": 6,
+      "is_punct_format": false
+    },
+    {
+      "word": "that",
+      "mean_attr": 0.02299,
+      "n": 4,
+      "is_punct_format": false
+    },
+    {
+      "word": "in",
+      "mean_attr": 0.02224,
+      "n": 5,
+      "is_punct_format": false
+    },
+    {
+      "word": "to",
+      "mean_attr": 0.02166,
+      "n": 6,
+      "is_punct_format": false
+    },
+    {
+      "word": ",",
+      "mean_attr": 0.02124,
+      "n": 15,
+      "is_punct_format": true
+    },
+    {
+      "word": "has",
+      "mean_attr": 0.0203,
+      "n": 3,
+      "is_punct_format": false
+    },
+    {
+      "word": "here",
+      "mean_attr": 0.01856,
+      "n": 4,
+      "is_punct_format": false
+    },
+    {
+      "word": "it",
+      "mean_attr": 0.01801,
+      "n": 4,
+      "is_punct_format": false
+    },
+    {
+      "word": "they",
+      "mean_attr": 0.01761,
+      "n": 5,
+      "is_punct_format": false
+    },
+    {
+      "word": "s",
+      "mean_attr": 0.01714,
+      "n": 3,
+      "is_punct_format": false
+    },
+    {
+      "word": "i",
+      "mean_attr": 0.01697,
+      "n": 4,
+      "is_punct_format": false
+    },
+    {
+      "word": "many",
+      "mean_attr": 0.01597,
+      "n": 3,
+      "is_punct_format": false
+    },
+    {
+      "word": "a",
+      "mean_attr": 0.01583,
+      "n": 7,
+      "is_punct_format": false
+    },
+    {
+      "word": "]",
+      "mean_attr": 0.01391,
+      "n": 3,
+      "is_punct_format": true
+    },
+    {
+      "word": "this",
+      "mean_attr": 0.01237,
+      "n": 6,
+      "is_punct_format": false
+    },
+    {
+      "word": "disasters",
+      "mean_attr": 0.00891,
+      "n": 3,
+      "is_punct_format": false
+    },
+    {
+      "word": "as",
+      "mean_attr": 0.00846,
+      "n": 3,
+      "is_punct_format": false
+    }
+  ],
+  "n_punct_format_in_top30": 7,
+  "n_function_hedge_in_top30": 2
+}

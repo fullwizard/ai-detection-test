@@ -1,0 +1,412 @@
+{
+  "thresholds": {
+    "0.01": 0.9991986155509949,
+    "0.05": 0.9978899359703064
+  },
+  "probe1_humanized": {
+    "mf_human": {
+      "label": "multifamily human",
+      "n": 2000,
+      "mean_prob": 0.3521146530268888,
+      "median_prob": 0.04162721335887909,
+      "flag@1%": 0.003,
+      "flag@5%": 0.0725,
+      "flag@0.5": 0.343
+    },
+    "mf_raw_ai": {
+      "label": "multifamily raw AI (8 labs)",
+      "n": 1962,
+      "mean_prob": 0.9590656082796182,
+      "median_prob": 0.998976469039917,
+      "flag@1%": 0.2838939857288481,
+      "flag@5%": 0.7701325178389399,
+      "flag@0.5": 0.9612640163098879
+    },
+    "mf_humanized_ai": {
+      "label": "multifamily HUMANIZED AI (same texts)",
+      "n": 1962,
+      "mean_prob": 0.8843551552618325,
+      "median_prob": 0.9987338781356812,
+      "flag@1%": 0.21712538226299694,
+      "flag@5%": 0.6386340468909276,
+      "flag@0.5": 0.8893985728848114
+    },
+    "h_human": {
+      "label": "deepseek-ds human",
+      "n": 5000,
+      "mean_prob": 0.34524707966574936,
+      "median_prob": 0.03914649784564972,
+      "flag@1%": 0.0048,
+      "flag@5%": 0.0728,
+      "flag@0.5": 0.3352
+    },
+    "h_raw_ai": {
+      "label": "deepseek raw AI (paired subset)",
+      "n": 5000,
+      "mean_prob": 0.9171003872146364,
+      "median_prob": 0.9985793828964233,
+      "flag@1%": 0.135,
+      "flag@5%": 0.6184,
+      "flag@0.5": 0.924
+    },
+    "h_humanized_ai": {
+      "label": "deepseek HUMANIZED AI (same texts)",
+      "n": 5000,
+      "mean_prob": 0.8320964200821706,
+      "median_prob": 0.9978590607643127,
+      "flag@1%": 0.0974,
+      "flag@5%": 0.497,
+      "flag@0.5": 0.837
+    },
+    "paired::multifamily": {
+      "n_pairs": 1962,
+      "mean_raw": 0.9590656082796182,
+      "mean_humanized": 0.8843551552618325,
+      "mean_delta_humanized_minus_raw": -0.07471045301778567,
+      "frac_humanized_below_raw": 0.6513761467889908,
+      "auc_raw_vs_humanized": 0.4131190114728257
+    },
+    "paired::deepseek": {
+      "n_pairs": 5000,
+      "mean_raw": 0.9171003872146364,
+      "mean_humanized": 0.8320964200821706,
+      "mean_delta_humanized_minus_raw": -0.08500396713246591,
+      "frac_humanized_below_raw": 0.5852,
+      "auc_raw_vs_humanized": 0.41869634
+    }
+  },
+  "probe2_length": {
+    "spearman_human": {
+      "rho": -0.09802875210009157,
+      "p": 7.066344286964794e-17,
+      "n": 7216
+    },
+    "spearman_AI": {
+      "rho": -0.027394879229229258,
+      "p": 0.025683947730467897,
+      "n": 6632
+    },
+    "length_matched": {
+      "n_pairs": 5714,
+      "wc_tol": "+-10%",
+      "human_mean_wc": 248.4630731536577,
+      "ai_mean_wc": 245.76933846692336,
+      "auc_full_eval": 0.9393937130227962,
+      "auc_length_matched": 0.9332735647107872
+    }
+  },
+  "probe3_generators": {
+    "TT_ctrl": {
+      "n": 100,
+      "mean_prob": 0.9547922376543283,
+      "auc_vs_all_human": 0.9614322339246119,
+      "recall@1%": 0.42,
+      "recall@5%": 0.83,
+      "in_phase1_training": false
+    },
+    "TT_gpt2_large": {
+      "n": 100,
+      "mean_prob": 0.981762342453003,
+      "auc_vs_all_human": 0.9501953991130822,
+      "recall@1%": 0.05,
+      "recall@5%": 0.67,
+      "in_phase1_training": false
+    },
+    "TT_gpt2_xl": {
+      "n": 100,
+      "mean_prob": 0.8894588324986398,
+      "auc_vs_all_human": 0.9025194013303769,
+      "recall@1%": 0.0,
+      "recall@5%": 0.36,
+      "in_phase1_training": false
+    },
+    "TT_gpt3": {
+      "n": 100,
+      "mean_prob": 0.990732980966568,
+      "auc_vs_all_human": 0.9503963414634146,
+      "recall@1%": 0.05,
+      "recall@5%": 0.64,
+      "in_phase1_training": false
+    },
+    "TT_grover_base": {
+      "n": 100,
+      "mean_prob": 0.9940208160877227,
+      "auc_vs_all_human": 0.9565680432372506,
+      "recall@1%": 0.02,
+      "recall@5%": 0.74,
+      "in_phase1_training": false
+    },
+    "arxiv_chatGPT": {
+      "n": 39,
+      "mean_prob": 0.9981208550624359,
+      "auc_vs_all_human": 0.9616059753254875,
+      "recall@1%": 0.0,
+      "recall@5%": 0.8974358974358975,
+      "in_phase1_training": false
+    },
+    "arxiv_davinci": {
+      "n": 39,
+      "mean_prob": 0.8834675989018228,
+      "auc_vs_all_human": 0.8933353232133721,
+      "recall@1%": 0.0,
+      "recall@5%": 0.28205128205128205,
+      "in_phase1_training": false
+    },
+    "chatgpt": {
+      "n": 1947,
+      "mean_prob": 0.9863859048365788,
+      "auc_vs_all_human": 0.9591657798056479,
+      "recall@1%": 0.025680534155110426,
+      "recall@5%": 0.7966101694915254,
+      "in_phase1_training": false
+    },
+    "cohere": {
+      "n": 334,
+      "mean_prob": 0.8423715231275816,
+      "auc_vs_all_human": 0.8708720308828019,
+      "recall@1%": 0.0029940119760479044,
+      "recall@5%": 0.2634730538922156,
+      "in_phase1_training": false
+    },
+    "cohere-chat": {
+      "n": 331,
+      "mean_prob": 0.9061770739007089,
+      "auc_vs_all_human": 0.913884930098271,
+      "recall@1%": 0.0030211480362537764,
+      "recall@5%": 0.5558912386706949,
+      "in_phase1_training": false
+    },
+    "gpt2": {
+      "n": 364,
+      "mean_prob": 0.9015264385929945,
+      "auc_vs_all_human": 0.9061759505738166,
+      "recall@1%": 0.013736263736263736,
+      "recall@5%": 0.4340659340659341,
+      "in_phase1_training": false
+    },
+    "gpt3": {
+      "n": 326,
+      "mean_prob": 0.9533290002935,
+      "auc_vs_all_human": 0.9299841099533417,
+      "recall@1%": 0.006134969325153374,
+      "recall@5%": 0.4938650306748466,
+      "in_phase1_training": false
+    },
+    "gpt4": {
+      "n": 319,
+      "mean_prob": 0.9801582866932228,
+      "auc_vs_all_human": 0.9591876985313027,
+      "recall@1%": 0.05642633228840126,
+      "recall@5%": 0.8056426332288401,
+      "in_phase1_training": false
+    },
+    "llama-chat": {
+      "n": 328,
+      "mean_prob": 0.9933308316621838,
+      "auc_vs_all_human": 0.969939767995241,
+      "recall@1%": 0.12195121951219512,
+      "recall@5%": 0.8841463414634146,
+      "in_phase1_training": false
+    },
+    "mistral": {
+      "n": 357,
+      "mean_prob": 0.8957145960854122,
+      "auc_vs_all_human": 0.9115506235753725,
+      "recall@1%": 0.13445378151260504,
+      "recall@5%": 0.5350140056022409,
+      "in_phase1_training": false
+    },
+    "mistral-chat": {
+      "n": 356,
+      "mean_prob": 0.9897660313781058,
+      "auc_vs_all_human": 0.9672542212685915,
+      "recall@1%": 0.20224719101123595,
+      "recall@5%": 0.8426966292134831,
+      "in_phase1_training": false
+    },
+    "mpt": {
+      "n": 356,
+      "mean_prob": 0.9452034464129508,
+      "auc_vs_all_human": 0.9467590357881361,
+      "recall@1%": 0.4241573033707865,
+      "recall@5%": 0.6910112359550562,
+      "in_phase1_training": false
+    },
+    "mpt-chat": {
+      "n": 356,
+      "mean_prob": 0.9911136992819859,
+      "auc_vs_all_human": 0.9772690291860785,
+      "recall@1%": 0.3904494382022472,
+      "recall@5%": 0.9157303370786517,
+      "in_phase1_training": false
+    },
+    "reddit_chatGPT": {
+      "n": 36,
+      "mean_prob": 0.997549992468622,
+      "auc_vs_all_human": 0.9624484170978074,
+      "recall@1%": 0.0,
+      "recall@5%": 0.7777777777777778,
+      "in_phase1_training": false
+    },
+    "reddit_davinci": {
+      "n": 36,
+      "mean_prob": 0.9035275858283663,
+      "auc_vs_all_human": 0.9094989529440748,
+      "recall@1%": 0.0,
+      "recall@5%": 0.5833333333333334,
+      "in_phase1_training": false
+    },
+    "reddit_flant5": {
+      "n": 36,
+      "mean_prob": 0.9474421886261553,
+      "auc_vs_all_human": 0.9387087336782459,
+      "recall@1%": 0.0,
+      "recall@5%": 0.7222222222222222,
+      "in_phase1_training": false
+    },
+    "wikihow_bloomz": {
+      "n": 1,
+      "mean_prob": 0.13890865445137024,
+      "auc_vs_all_human": 0.7096729490022173,
+      "recall@1%": 0.0,
+      "recall@5%": 0.0,
+      "in_phase1_training": false
+    },
+    "wikihow_chatGPT": {
+      "n": 250,
+      "mean_prob": 0.9806237790882587,
+      "auc_vs_all_human": 0.9403675166297117,
+      "recall@1%": 0.0,
+      "recall@5%": 0.532,
+      "in_phase1_training": false
+    },
+    "wikihow_davinci": {
+      "n": 249,
+      "mean_prob": 0.7536062029322206,
+      "auc_vs_all_human": 0.8361837037729632,
+      "recall@1%": 0.004016064257028112,
+      "recall@5%": 0.20481927710843373,
+      "in_phase1_training": false
+    },
+    "wikipedia_chatgpt": {
+      "n": 36,
+      "mean_prob": 0.9764514060484039,
+      "auc_vs_all_human": 0.9571034275683665,
+      "recall@1%": 0.0,
+      "recall@5%": 0.8333333333333334,
+      "in_phase1_training": false
+    },
+    "wikipedia_davinci": {
+      "n": 36,
+      "mean_prob": 0.9169967264040477,
+      "auc_vs_all_human": 0.9229894216555802,
+      "recall@1%": 0.0,
+      "recall@5%": 0.5555555555555556,
+      "in_phase1_training": false
+    },
+    "mf::claude-sonnet-5": {
+      "n": 247,
+      "mean_prob": 0.969393116071809,
+      "recall@1%": 0.41295546558704455,
+      "recall@5%": 0.8137651821862348,
+      "in_phase1_training": true
+    },
+    "mf::deepseek-4.1-flash": {
+      "n": 249,
+      "mean_prob": 0.9198889698474163,
+      "recall@1%": 0.18072289156626506,
+      "recall@5%": 0.6465863453815262,
+      "in_phase1_training": true
+    },
+    "mf::glm-4.6": {
+      "n": 245,
+      "mean_prob": 0.9746666302695415,
+      "recall@1%": 0.363265306122449,
+      "recall@5%": 0.7877551020408163,
+      "in_phase1_training": true
+    },
+    "mf::gpt-4o": {
+      "n": 244,
+      "mean_prob": 0.9854195014436226,
+      "recall@1%": 0.23770491803278687,
+      "recall@5%": 0.8155737704918032,
+      "in_phase1_training": true
+    },
+    "mf::kimi-k3": {
+      "n": 247,
+      "mean_prob": 0.964813695481492,
+      "recall@1%": 0.32388663967611336,
+      "recall@5%": 0.8259109311740891,
+      "in_phase1_training": true
+    },
+    "mf::minimax-m3": {
+      "n": 247,
+      "mean_prob": 0.9493272231551461,
+      "recall@1%": 0.3117408906882591,
+      "recall@5%": 0.757085020242915,
+      "in_phase1_training": false
+    },
+    "mf::nemotron-3-ultra": {
+      "n": 239,
+      "mean_prob": 0.9442589154416329,
+      "recall@1%": 0.16317991631799164,
+      "recall@5%": 0.7447698744769874,
+      "in_phase1_training": false
+    },
+    "mf::qwen-3.8-max": {
+      "n": 244,
+      "mean_prob": 0.9651143435278113,
+      "recall@1%": 0.27459016393442626,
+      "recall@5%": 0.7704918032786885,
+      "in_phase1_training": true
+    }
+  },
+  "probe4_surface": {
+    "punct_rate": {
+      "spearman_vs_score": -0.18597141904481898,
+      "p": 9.466546411813787e-25
+    },
+    "comma_rate": {
+      "spearman_vs_score": -0.08440825309540288,
+      "p": 3.664306694514444e-06
+    },
+    "type_token_ratio": {
+      "spearman_vs_score": 0.246758137442223,
+      "p": 7.435073128330785e-43
+    },
+    "contraction_rate": {
+      "spearman_vs_score": 0.04960918238902505,
+      "p": 0.006572791098219652
+    },
+    "newline_rate": {
+      "spearman_vs_score": -0.19337446337890002,
+      "p": 1.1562487458159833e-26
+    },
+    "markdown_rate": {
+      "spearman_vs_score": -0.06449002008556776,
+      "p": 0.00040859177733581115
+    },
+    "avg_word_len": {
+      "spearman_vs_score": 0.2637692657441954,
+      "p": 6.226818002838019e-49
+    },
+    "stopword_rate": {
+      "spearman_vs_score": -0.07223109663668445,
+      "p": 7.501750815565544e-05
+    },
+    "exclaim_rate": {
+      "spearman_vs_score": 0.009711009588566626,
+      "p": 0.5949443409242977
+    },
+    "digit_rate": {
+      "spearman_vs_score": -0.24116580978290159,
+      "p": 5.887393618550814e-41
+    },
+    "func_word_rate": {
+      "spearman_vs_score": 0.05527242966866709,
+      "p": 0.002458124540208862
+    },
+    "cv_r2_surface_features": 0.011773585595135971,
+    "auc_score_vs_surface_lr": null
+  }
+}

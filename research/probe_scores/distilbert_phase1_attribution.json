@@ -1,0 +1,183 @@
+{
+  "n_docs": 50,
+  "selection": "correct AI predictions (score>=0.5) from pooled frozen eval",
+  "method": "gradient x input on input embeddings, |attr| summed per word, top-10 words per doc",
+  "top30": [
+    {
+      "word": "in",
+      "mean_attr": 0.68082,
+      "n": 6,
+      "is_punct_format": false
+    },
+    {
+      "word": "\"",
+      "mean_attr": 0.66694,
+      "n": 14,
+      "is_punct_format": true
+    },
+    {
+      "word": "-",
+      "mean_attr": 0.46322,
+      "n": 12,
+      "is_punct_format": true
+    },
+    {
+      "word": "it",
+      "mean_attr": 0.43994,
+      "n": 3,
+      "is_punct_format": false
+    },
+    {
+      "word": "and",
+      "mean_attr": 0.4026,
+      "n": 16,
+      "is_punct_format": false
+    },
+    {
+      "word": "ve",
+      "mean_attr": 0.33148,
+      "n": 3,
+      "is_punct_format": false
+    },
+    {
+      "word": "be",
+      "mean_attr": 0.30177,
+      "n": 9,
+      "is_punct_format": false
+    },
+    {
+      "word": ".",
+      "mean_attr": 0.27915,
+      "n": 72,
+      "is_punct_format": true
+    },
+    {
+      "word": "!",
+      "mean_attr": 0.2715,
+      "n": 5,
+      "is_punct_format": true
+    },
+    {
+      "word": "or",
+      "mean_attr": 0.26756,
+      "n": 4,
+      "is_punct_format": false
+    },
+    {
+      "word": "keep",
+      "mean_attr": 0.25864,
+      "n": 3,
+      "is_punct_format": false
+    },
+    {
+      "word": "not",
+      "mean_attr": 0.24348,
+      "n": 3,
+      "is_punct_format": false
+    },
+    {
+      "word": "that",
+      "mean_attr": 0.23007,
+      "n": 7,
+      "is_punct_format": false
+    },
+    {
+      "word": "was",
+      "mean_attr": 0.2162,
+      "n": 4,
+      "is_punct_format": false
+    },
+    {
+      "word": "?",
+      "mean_attr": 0.20347,
+      "n": 4,
+      "is_punct_format": true
+    },
+    {
+      "word": ",",
+      "mean_attr": 0.20271,
+      "n": 48,
+      "is_punct_format": true
+    },
+    {
+      "word": "the",
+      "mean_attr": 0.19597,
+      "n": 19,
+      "is_punct_format": false
+    },
+    {
+      "word": "t",
+      "mean_attr": 0.17142,
+      "n": 3,
+      "is_punct_format": false
+    },
+    {
+      "word": "when",
+      "mean_attr": 0.1294,
+      "n": 5,
+      "is_punct_format": false
+    },
+    {
+      "word": "a",
+      "mean_attr": 0.12457,
+      "n": 9,
+      "is_punct_format": false
+    },
+    {
+      "word": "are",
+      "mean_attr": 0.11934,
+      "n": 5,
+      "is_punct_format": false
+    },
+    {
+      "word": "i",
+      "mean_attr": 0.09646,
+      "n": 4,
+      "is_punct_format": false
+    },
+    {
+      "word": "for",
+      "mean_attr": 0.0875,
+      "n": 3,
+      "is_punct_format": false
+    },
+    {
+      "word": "your",
+      "mean_attr": 0.07956,
+      "n": 3,
+      "is_punct_format": false
+    },
+    {
+      "word": "by",
+      "mean_attr": 0.06492,
+      "n": 3,
+      "is_punct_format": false
+    },
+    {
+      "word": "as",
+      "mean_attr": 0.06487,
+      "n": 3,
+      "is_punct_format": false
+    },
+    {
+      "word": "of",
+      "mean_attr": 0.06414,
+      "n": 7,
+      "is_punct_format": false
+    },
+    {
+      "word": "but",
+      "mean_attr": 0.04638,
+      "n": 6,
+      "is_punct_format": false
+    },
+    {
+      "word": "you",
+      "mean_attr": 0.03718,
+      "n": 3,
+      "is_punct_format": false
+    }
+  ],
+  "n_punct_format_in_top30": 6,
+  "n_function_hedge_in_top30": 0
+}
