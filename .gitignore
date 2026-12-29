@@ -23,3 +23,10 @@ data/pools/gutenberg_dl*.log
 # local copy of the frozen phase-0 eval sets used only as dedup reference
 # (the real frozen sets live on the phase0-eval-foundation branch)
 data/pools/_dedup_refs/
+# phase-0 raw downloads (manifests + eval_sets are committed, raw files are not)
+data/phase0/raid/raw/
+data/phase0/m4/*.jsonl
+data/phase0/hc3/*.jsonl
+data/phase0/human_pre2022/*.txt
+data/phase0/turingbench/*.zip
+data/phase0/esl/*.csv
