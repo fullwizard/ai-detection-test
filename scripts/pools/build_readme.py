@@ -50,7 +50,7 @@ pre-ChatGPT (before 2022-11-30)**. Each pool lives in
   `{{"text", "pool", "register", "source", "date", "n_words"}}`,
   passages 300-600 words (dropped below 200), cleaned (HTML/markdown/URL
   artifacts stripped, cheap non-English filter applied), and **deduped**
-  within-pool and against the project training corpus (`Combined_Dataset.csv`)
+  within-pool and against the project training corpus (`data/combined/Combined_Dataset.csv`)
   and all 15 frozen phase-0 eval sets via normalized 8-word shingles — the
   same policy as `phase0-eval-foundation:scripts/build_phase0_eval_sets.py`.
 - `manifest.json` — source URL, snapshot date, license, download date,

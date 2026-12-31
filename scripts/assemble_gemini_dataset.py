@@ -18,7 +18,7 @@ EVAL_GLOB = Path("/home/rewis/projects/ai-humanizer-and-detection-test/.claude/w
 RAW = REPO / "data" / "gemini_ood" / "raw"
 JOBS = REPO / "data" / "gemini_ood" / "jobs.json"
 OUT = REPO / "data" / "gemini_ood" / "dataset.csv"
-COMBINED = REPO / "Combined_Dataset.csv"
+COMBINED = REPO / "data/combined/Combined_Dataset.csv"
 
 MIN_WORDS = 80
 MAX_WORDS = 700

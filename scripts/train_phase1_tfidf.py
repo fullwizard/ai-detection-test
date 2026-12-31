@@ -5,7 +5,7 @@ All three use the notebook's word_char_model recipe verbatim (word 1-2gram +
 char 3-5gram TF-IDF, min_df=3, sublinear_tf, union -> LogisticRegression,
 max_iter=1000):
 
-  baseline-replica  Combined_Dataset.csv 50% train half (random_state=0) only
+  baseline-replica  data/combined/Combined_Dataset.csv 50% train half (random_state=0) only
                     — sanity check against the recorded 0.551 AUC.
   phase1-only       data/phase1/dataset.csv only (mirror pairs).
   phase1-combined   Combined train half + the full phase-1 mirror dataset
@@ -70,7 +70,7 @@ def main() -> int:
     args = ap.parse_args()
 
     MODEL_DIR.mkdir(exist_ok=True)
-    comb = pd.read_csv(REPO / "Combined_Dataset.csv")
+    comb = pd.read_csv(REPO / "data/combined/Combined_Dataset.csv")
     p1 = pd.read_csv(REPO / "data" / "phase1" / "dataset.csv")
     Xc_tr, Xc_te, yc_tr, yc_te = train_test_split(
         comb["text"], comb["type"], test_size=0.5, random_state=0,

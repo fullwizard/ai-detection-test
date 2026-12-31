@@ -39,9 +39,10 @@ Human-side training pools (187k pre-2022 passages, six registers): [roowus/ai-de
 | `scripts/` | generation, assembly, training, and evaluation scripts |
 | `tests/` | pytest suites, run before any round ships |
 | `notebooks/` | the Colab training notebook |
-| root CSVs | the earliest datasets (Luna, Sol, Astra, combined), kept for the record |
+| `data/legacy/` | the earliest datasets (Luna, Sol, Astra, the chat test set), kept for the record |
+| `data/combined/` | the 10k combined human/AI set, still used in training |
 
-The root CSVs are legacy: early rounds showed that models trained on them learned formatting artifacts rather than authorship, so they are no longer used for training.
+The `data/legacy/` CSVs are from the early rounds: models trained on them learned formatting artifacts rather than authorship, so they are no longer used for training.
 
 ## Running it
 

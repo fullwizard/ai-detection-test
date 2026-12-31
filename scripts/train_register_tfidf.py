@@ -29,7 +29,7 @@ MODEL_DIR = REPO / "models"
 
 
 def main() -> int:
-    comb = pd.read_csv(REPO / "Combined_Dataset.csv")
+    comb = pd.read_csv(REPO / "data/combined/Combined_Dataset.csv")
     p1 = pd.read_csv(REPO / "data" / "phase1" / "dataset.csv")
     reg = pd.read_csv(REPO / "data" / "register" / "dataset.csv")
     Xc_tr, Xc_te, yc_tr, yc_te = train_test_split(

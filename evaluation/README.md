@@ -40,10 +40,10 @@ harness.store_thresholds(report, "my_thresholds.json")
 
 ## Baseline (the honest starting number)
 
-`baseline.py` replicates detectorv2.ipynb's `word_char_model` verbatim
+`baseline.py` replicates notebooks/detectorv2.ipynb's `word_char_model` verbatim
 (word TF-IDF 1-2 grams + char TF-IDF 3-5 grams, both `min_df=3,
 sublinear_tf`, union -> LogisticRegression(max_iter=1000)), trained on the
-50% stratified train half of `Combined_Dataset.csv` (random_state=0). The
+50% stratified train half of `data/combined/Combined_Dataset.csv` (random_state=0). The
 frozen sets were deduped against the WHOLE training csv, so none of this is
 on-distribution test data.
 

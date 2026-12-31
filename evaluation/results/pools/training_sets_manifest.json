@@ -3,7 +3,7 @@
   "shingle_n": 8,
   "dedup_refs": [
     "phase0 eval sets (frozen)",
-    "Combined_Dataset.csv",
+    "data/combined/data/combined/Combined_Dataset.csv",
     "data/phase1/dataset.csv",
     "data/register/dataset.csv",
     "data/multifamily-humanized/dataset.csv"

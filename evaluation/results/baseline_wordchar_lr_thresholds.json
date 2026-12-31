@@ -44,7 +44,7 @@
         "ai_f1_at_0_5": 0.9903846153846154,
         "roc_auc": 0.99951024
       },
-      "training_csv": "/home/rewis/projects/ai-humanizer-and-detection-test/.claude/worktrees/agent-a89cef5033ade91e4/Combined_Dataset.csv",
+      "training_csv": "/home/rewis/projects/ai-humanizer-and-detection-test/.claude/worktrees/agent-a89cef5033ade91e4/data/combined/Combined_Dataset.csv",
       "split": "train_test_split(test_size=0.5, random_state=0, stratify=type)"
     }
   }

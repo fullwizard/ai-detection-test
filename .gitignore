@@ -57,3 +57,4 @@ data/pools_train/train_b*.csv
 data/phase0/
 data/phase1/
 data/deepseek/
+.claude/

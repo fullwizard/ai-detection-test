@@ -3,7 +3,7 @@
 
 The eval sets are evaluation-only: training code must never read them. The
 builder therefore also dedupes every candidate against the project's training
-corpus (Combined_Dataset.csv) via normalized 8-word shingles, so nothing a
+corpus (data/combined/Combined_Dataset.csv) via normalized 8-word shingles, so nothing a
 detector could have memorized from training leaks into the frozen sets.
 
 Usage (from the repo root):
@@ -334,7 +334,7 @@ def main() -> int:
     print("Building phase-0 frozen eval sets", flush=True)
 
     index = DedupIndex()
-    train_csv = REPO / "Combined_Dataset.csv"
+    train_csv = REPO / "data/combined/Combined_Dataset.csv"
     if train_csv.exists():
         df = pd.read_csv(train_csv)
         print(f"Indexing training corpus for dedup: {len(df)} docs "
@@ -380,7 +380,7 @@ def main() -> int:
         "target_per_class": TARGET_PER_CLASS,
         "min_words": MIN_WORDS,
         "dedup": f"normalized {SHINGLE_N}-word shingles vs "
-                 f"Combined_Dataset.csv (training corpus) and cross-pool",
+                 f"data/combined/Combined_Dataset.csv (training corpus) and cross-pool",
         "genres": {},
     }
 

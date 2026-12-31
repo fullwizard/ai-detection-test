@@ -22,7 +22,7 @@ Four CSVs under data/pools_train/:
 
 Dedup: normalized 8-word shingles (code identical to
 scripts/build_register_dataset.py) against the FROZEN phase-0 eval sets,
-Combined_Dataset.csv, the phase-1 dataset, the register dataset and the
+data/combined/Combined_Dataset.csv, the phase-1 dataset, the register dataset and the
 multifamily-humanized rows — plus cross-source within this build. The pools
 were already deduped the same way at ingestion; this re-verifies.
 
@@ -86,7 +86,7 @@ class Dedup:
 
 def pr10_base() -> pd.DataFrame:
     """The exact PR #10 training pool (see scripts/train_register_bert.py)."""
-    comb = pd.read_csv(REPO / "Combined_Dataset.csv")
+    comb = pd.read_csv(REPO / "data/combined/Combined_Dataset.csv")
     p1 = pd.read_csv(REPO / "data" / "phase1" / "dataset.csv")
     reg = pd.read_csv(REPO / "data" / "register" / "dataset.csv")
     Xc_tr, _Xc_te, yc_tr, _yc_te = train_test_split(
@@ -143,7 +143,7 @@ def main() -> int:
                 if line.strip():
                     eval_texts.append(json.loads(line)["text"])
     dedup.add_corpus(eval_texts, "eval")
-    dedup.add_corpus(pd.read_csv(REPO / "Combined_Dataset.csv")["text"], "combined")
+    dedup.add_corpus(pd.read_csv(REPO / "data/combined/Combined_Dataset.csv")["text"], "combined")
     dedup.add_corpus(pd.read_csv(REPO / "data" / "phase1" / "dataset.csv")["text"], "phase1")
     dedup.add_corpus(pd.read_csv(REPO / "data" / "register" / "dataset.csv")["text"], "register")
     print(f"dedup refs loaded: {len(dedup.seen)} shingles", flush=True)
@@ -214,7 +214,7 @@ def main() -> int:
     manifest = {
         "seed": SEED,
         "shingle_n": SHINGLE_N,
-        "dedup_refs": ["phase0 eval sets (frozen)", "Combined_Dataset.csv",
+        "dedup_refs": ["phase0 eval sets (frozen)", "data/combined/Combined_Dataset.csv",
                        "data/phase1/dataset.csv", "data/register/dataset.csv",
                        "data/multifamily-humanized/dataset.csv"],
         "dedup_dropped": {"multifamily_humanized": int(len(hum_neg_all) - len(hum_neg))},

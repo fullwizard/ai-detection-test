@@ -12,7 +12,7 @@ ChatGPT (November 2022). Each pool builder documents its own date-proof.
 
 Dedup mirrors the Phase-0 policy (scripts/build_phase0_eval_sets.py on the
 phase0-eval-foundation branch): normalized 8-word shingles, membership-tested
-against (a) the project training corpus Combined_Dataset.csv, (b) every frozen
+against (a) the project training corpus data/combined/Combined_Dataset.csv, (b) every frozen
 phase-0 eval set, and (c) everything already accepted in the same pool.
 """
 
@@ -189,7 +189,7 @@ def load_refs() -> DedupIndex:
     idx = DedupIndex()
 
     import pandas as pd
-    train = REPO / "Combined_Dataset.csv"
+    train = REPO / "data/combined/Combined_Dataset.csv"
     if train.exists():
         df = pd.read_csv(train)
         for col in ("human_text", "human", "text", "Text"):

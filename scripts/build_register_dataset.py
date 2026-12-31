@@ -16,7 +16,7 @@ Outputs:
 
 Dedup: normalized 8-word shingles against
   (a) the FROZEN phase-0 eval sets (evaluation-only — must stay clean),
-  (b) Combined_Dataset.csv (the existing training corpus),
+  (b) data/combined/Combined_Dataset.csv (the existing training corpus),
   (c) the phase-1 dataset, and cross-source within this build.
 The shingle code is copied verbatim from scripts/build_phase0_eval_sets.py.
 """
@@ -106,7 +106,7 @@ def main() -> int:
     ded = Dedup()
 
     # corpora already used in training / evaluation that must stay disjoint
-    comb = pd.read_csv(REPO / "Combined_Dataset.csv")
+    comb = pd.read_csv(REPO / "data/combined/Combined_Dataset.csv")
     ded.add_corpus(comb["text"].tolist(), "combined-prior")
     p1 = pd.read_csv(REPO / "data" / "phase1" / "dataset.csv")
     ded.add_corpus(p1["text"].tolist(), "phase1-prior")
@@ -300,7 +300,7 @@ def main() -> int:
         "seed": SEED,
         "purpose": "register-diverse retraining data (base-LM AI + matched human)",
         "dedup": ("normalized 8-word shingles vs frozen phase-0 eval sets, "
-                  "Combined_Dataset.csv, phase-1 dataset, and cross-source"),
+                  "data/combined/Combined_Dataset.csv, phase-1 dataset, and cross-source"),
         "dedup_dropped": dict(ded.dropped),
         "counts": {
             "total": len(df),

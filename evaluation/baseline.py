@@ -8,9 +8,9 @@ Replicates the `word_char_model` cell of detectorv2.ipynb exactly:
         TfidfVectorizer(analyzer="char", ngram_range=(3, 5), min_df=3, sublinear_tf=True),
     ) + LogisticRegression(max_iter=1000)
 
-Trained on the 50% stratified train half of Combined_Dataset.csv (random_state=0,
+Trained on the 50% stratified train half of data/combined/Combined_Dataset.csv (random_state=0,
 the notebook's own split); the other half is held out. The FROZEN eval sets in
-data/phase0/eval_sets/ were deduped against the ENTIRE Combined_Dataset.csv
+data/phase0/eval_sets/ were deduped against the ENTIRE data/combined/Combined_Dataset.csv
 (human and AI halves) by the builder, so no frozen document appears in training.
 
 Usage (from the repo root):
@@ -52,13 +52,13 @@ def build_pipeline() -> make_pipeline:
 
 
 def train_baseline(csv_path: Path | None = None, verbose: bool = True) -> dict:
-    """Train on the stratified 50% train half of Combined_Dataset.csv.
+    """Train on the stratified 50% train half of data/combined/Combined_Dataset.csv.
 
     Returns {"pipeline", "train_rows", "heldout_rows", "heldout_report"}.
     The held-out half is reported for continuity with the notebook but is NOT
     the frozen evaluation: that happens through the calibration harness.
     """
-    csv_path = csv_path or REPO / "Combined_Dataset.csv"
+    csv_path = csv_path or REPO / "data/combined/Combined_Dataset.csv"
     df = pd.read_csv(csv_path)
     if verbose:
         print(f"training corpus: {csv_path.name} ({len(df)} rows)", flush=True)

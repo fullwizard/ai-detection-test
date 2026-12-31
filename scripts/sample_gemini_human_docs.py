@@ -17,7 +17,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 EVAL = Path("/home/rewis/projects/ai-humanizer-and-detection-test/.claude/worktrees/"
             "agent-a5d4867cb818f8d5a/data/phase0/eval_sets")
-COMBINED = REPO / "Combined_Dataset.csv"
+COMBINED = REPO / "data/combined/Combined_Dataset.csv"
 OUT = REPO / "data" / "gemini_ood" / "jobs.json"
 
 N_ESSAY = 250   # academic.jsonl human

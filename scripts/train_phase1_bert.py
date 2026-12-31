@@ -56,7 +56,7 @@ def main() -> int:
     torch.set_num_threads(max(1, torch.get_num_threads()))
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
 
-    comb = pd.read_csv(REPO / "Combined_Dataset.csv")
+    comb = pd.read_csv(REPO / "data/combined/Combined_Dataset.csv")
     p1 = pd.read_csv(REPO / "data" / "phase1" / "dataset.csv")
     Xc_tr, Xc_te, yc_tr, yc_te = train_test_split(
         comb["text"], comb["type"], test_size=0.5, random_state=0,

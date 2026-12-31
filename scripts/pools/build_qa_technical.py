@@ -126,7 +126,7 @@ def main() -> None:
         "stats": stats,
         "dedup": {
             "policy": "normalized 8-word shingles (Phase-0 approach)",
-            "reference_corpora": ["Combined_Dataset.csv (training corpus)",
+            "reference_corpora": ["data/combined/Combined_Dataset.csv (training corpus)",
                                   "phase0-eval-frozen eval sets x15",
                                   "within-pool accepted passages"],
             "dropped_duplicate_passages": idx.dropped_dup,
